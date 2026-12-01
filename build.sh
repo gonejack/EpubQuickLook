@@ -21,6 +21,11 @@ SDK="$(xcrun --show-sdk-path --sdk macosx)"
 SWIFTC="$(xcrun --find swiftc)"
 
 KIT_SOURCES=("$ROOT"/Sources/EPUBKit/*.swift)
+ICON="$ROOT/Resources/AppIcon.icns"
+
+if [[ ! -f "$ICON" || "$ROOT/Tools/makeicon.swift" -nt "$ICON" ]]; then
+	"$ROOT/icon.sh"
+fi
 
 uninstall() {
 	echo "==> Uninstalling"
@@ -66,7 +71,7 @@ compile() {
 
 echo "==> Cleaning previous build"
 rm -rf "$BUILD"
-mkdir -p "$APP/Contents/MacOS" "$APP/Contents/PlugIns"
+mkdir -p "$APP/Contents/MacOS" "$APP/Contents/PlugIns" "$APP/Contents/Resources"
 
 echo "==> Building host app"
 compile "$APP/Contents/MacOS/EPUBQuickLook" "" \
@@ -93,6 +98,7 @@ echo "==> Assembling app bundle"
 cp "$ROOT/Resources/App-Info.plist" "$APP/Contents/Info.plist"
 cp "$ROOT/Resources/Preview-Info.plist" "$PREVIEW/Contents/Info.plist"
 cp "$ROOT/Resources/Thumbnail-Info.plist" "$THUMB/Contents/Info.plist"
+cp "$ICON" "$APP/Contents/Resources/AppIcon.icns"
 printf 'APPL????' > "$APP/Contents/PkgInfo"
 rm -rf "$BUILD/obj"
 

@@ -21,6 +21,8 @@
 	</array>
 	<key>CFBundleExecutable</key>
 	<string>EPUBQuickLook</string>
+	<key>CFBundleIconFile</key>
+	<string>AppIcon</string>
 	<key>CFBundleIdentifier</key>
 	<string>com.oein.epubQuickLook</string>
 	<key>CFBundleInfoDictionaryVersion</key>
