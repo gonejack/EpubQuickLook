@@ -16,11 +16,11 @@ File icons display the book cover, too.
 ## Install from a Release
 
 1. Download `EPUB-Quick-Look.zip` from [Releases](../../releases/latest) and extract it.
-2. Move `EPUB Quick Look.app` to your **Applications folder** (or `~/Applications`).
+2. Move `EPUBQuickLook.app` to your **Applications folder** (or `~/Applications`).
 3. Remove the quarantine attribute in Terminal. This step is required because the app has not been notarized by Apple.
 
    ```bash
-   xattr -dr com.apple.quarantine "/Applications/EPUB Quick Look.app"
+   xattr -dr com.apple.quarantine "/Applications/EPUBQuickLook.app"
    ```
 
 4. **Launch the app once** to register the Quick Look extensions with the system.
@@ -52,7 +52,7 @@ Only the Xcode Command Line Tools are required. No separate project file or pack
 git clone https://github.com/gonejack/EpubQuickLook.git
 cd EpubQuickLook
 
-./build.sh            # Create build/EPUB Quick Look.app
+./build.sh            # Create build/EPUBQuickLook.app
 ./build.sh install    # Build, install to ~/Applications, and refresh the Quick Look cache
 ./build.sh uninstall  # Uninstall
 ```

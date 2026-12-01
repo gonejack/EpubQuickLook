@@ -1,7 +1,7 @@
 #!/bin/bash
 # EPUB Quick Look build script
 #
-#   ./build.sh            Build only (build/EPUB Quick Look.app)
+#   ./build.sh            Build only (build/EPUBQuickLook.app)
 #   ./build.sh install    Build, install to ~/Applications, and refresh the Quick Look cache
 #   ./build.sh uninstall  Remove the installed app
 #
@@ -10,7 +10,8 @@ set -euo pipefail
 cd "$(dirname "$0")"
 ROOT="$PWD"
 BUILD="$ROOT/build"
-APP_NAME="EPUB Quick Look"
+APP_NAME="EPUBQuickLook"
+LEGACY_APP_NAME="EPUB Quick Look"
 APP="$BUILD/$APP_NAME.app"
 INSTALL_DIR="$HOME/Applications"
 DEPLOY_TARGET="13.0"
@@ -23,7 +24,7 @@ KIT_SOURCES=("$ROOT"/Sources/EPUBKit/*.swift)
 
 uninstall() {
 	echo "==> Uninstalling"
-	rm -rf "$INSTALL_DIR/$APP_NAME.app"
+	rm -rf "$INSTALL_DIR/$APP_NAME.app" "$INSTALL_DIR/$LEGACY_APP_NAME.app"
 	/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister \
 		-kill -r -domain local -domain system -domain user >/dev/null 2>&1 || true
 	qlmanage -r >/dev/null 2>&1 || true
@@ -109,7 +110,7 @@ echo "Build complete: $APP"
 if [[ "${1:-}" == "install" ]]; then
 	echo "==> Installing to $INSTALL_DIR"
 	mkdir -p "$INSTALL_DIR"
-	rm -rf "$INSTALL_DIR/$APP_NAME.app"
+	rm -rf "$INSTALL_DIR/$APP_NAME.app" "$INSTALL_DIR/$LEGACY_APP_NAME.app"
 	cp -R "$APP" "$INSTALL_DIR/"
 
 	/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister \

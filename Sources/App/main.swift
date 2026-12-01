@@ -23,7 +23,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         self.window = window
         window.delegate = self
         window.isReleasedWhenClosed = false
-        window.title = "EPUB Quick Look"
+        window.title = "EPUBQuickLook"
         window.center()
         window.contentView = makeContentView()
         window.makeKeyAndOrderFront(nil)
@@ -68,7 +68,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         stack.edgeInsets = NSEdgeInsets(top: 32, left: 32, bottom: 32, right: 32)
         stack.translatesAutoresizingMaskIntoConstraints = false
 
-        let title = NSTextField(labelWithString: "EPUB Quick Look")
+        let title = NSTextField(labelWithString: "EPUBQuickLook")
         title.font = .systemFont(ofSize: 22, weight: .semibold)
 
         let body = NSTextField(wrappingLabelWithString: """
@@ -109,7 +109,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         let appMenu = NSMenu()
         appMenu.addItem(withTitle: "Open EPUB…", action: #selector(chooseFile), keyEquivalent: "o")
         appMenu.addItem(.separator())
-        appMenu.addItem(withTitle: "Quit EPUB Quick Look", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
+        appMenu.addItem(withTitle: "Quit EPUBQuickLook", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
         appMenuItem.submenu = appMenu
         mainMenu.addItem(appMenuItem)
 
